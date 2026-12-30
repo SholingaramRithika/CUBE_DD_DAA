@@ -3,9 +3,11 @@
 
 **A 3D Puzzle Game Powered by Design and Analysis of Algorithms**
 
-CUBEVERSE is an interactive puzzle game developed as part of a B.Tech Computer Science and Engineering Design and Analysis of Algorithms (DAA) project. Inspired by Simon Tatham's Cube puzzle, the project combines 3D gameplay, algorithmic problem-solving, and an interactive visualization environment.
+CUBEVERSE is an interactive 3D puzzle game developed as part of a B.Tech Computer Science and Engineering Design and Analysis of Algorithms (DAA) project.
 
-The application uses a **Java backend** for game logic and algorithm execution, with a **React and React Three Fiber frontend** for the interactive gaming experience.
+Inspired by Simon Tatham's Cube puzzle, CUBEVERSE combines puzzle-solving mechanics, algorithmic problem-solving, and interactive visualization.
+
+The application uses a **Java backend** for game logic and algorithm execution, with a **React and React Three Fiber frontend** for the gaming experience.
 
 ---
 
@@ -16,7 +18,6 @@ CUBEVERSE brings together traditional puzzle mechanics and algorithm visualizati
 The Review 1 build includes:
 
 - Original 3D Cube puzzle with single-player gameplay.
-- Triangle mode (Gem Hunt) with five playable Beginner levels.
 - Breadth-First Search (BFS) as the baseline search algorithm.
 - Backtracking algorithm.
 - Branch and Bound algorithm.
@@ -24,8 +25,6 @@ The Review 1 build includes:
 - State-space tree visualization.
 - Algorithm comparison dashboard.
 - Faculty Demonstration Mode.
-
-**Development status:** This is the Review 1 build. Additional polygon modes and gameplay features are planned for subsequent development phases.
 
 ---
 
@@ -41,24 +40,11 @@ The Review 1 build includes:
 - Dynamic scoring based on moves, time and hints.
 - Animated 3D cube using React Three Fiber.
 
-### 2. Triangle Mode – Gem Hunt
-
-A new puzzle variant played on a triangular board.
-
-**Gameplay objective:**
-- Collect every gem on the board.
-- Reach the violet triangle through its violet side.
-- Triangles can be revisited during gameplay.
-
-**Available content:** Five Beginner levels.
-
-*Note: Gem Hunt is an original CUBEVERSE variant and is not part of Simon Tatham's original Cube puzzle.*
-
-### 3. Algorithm Laboratory
+### 2. Algorithm Laboratory
 
 An interactive environment for exploring and understanding search algorithms.
 
-Implemented algorithms:
+**Implemented algorithms:**
 
 | Algorithm | Purpose |
 |---|---|
@@ -66,7 +52,7 @@ Implemented algorithms:
 | Backtracking | Explores possible states and backtracks when necessary |
 | Branch and Bound | Uses bounds to eliminate unpromising search paths |
 
-Features:
+**Features:**
 - Select a puzzle and algorithm.
 - Execute algorithms through the Java backend.
 - Step through algorithm execution traces.
@@ -74,27 +60,27 @@ Features:
 - Zoom, pan, collapse nodes and filter tree depth.
 - Replay the solution returned by the backend.
 
-### 4. Algorithm Comparison Dashboard
+### 3. Algorithm Comparison Dashboard
 
-Provides an environment to examine and compare algorithm execution results, including their search behaviour and performance.
+An environment to examine and compare algorithm execution results, including their search behaviour and performance.
 
-### 5. Faculty Demonstration Mode
+### 4. Faculty Demonstration Mode
 
 A guided demonstration environment designed to present the project's gameplay and algorithmic concepts. It works offline.
 
 ---
 
-## 🧩 Game Modes and Availability
+## 🧩 Game Availability
 
-| Shape | Mode | Availability |
-|---|---|---|
-| Cube | Original 3D Cube Puzzle | Available |
-| Triangle | Gem Hunt | 5 Beginner levels |
-| Square | Planned | Not available |
-| Hexagon | Planned | Not available |
-| Pentagon | Planned | Not available |
+| Game Mode | Availability |
+|---|---|
+| Cube | Available |
+| Triangle | Not implemented |
+| Square | Not implemented |
+| Hexagon | Not implemented |
+| Pentagon | Not implemented |
 
-Triangle levels 6–20 and the remaining polygon modes are planned for future development.
+The current Review 1 build focuses on the original Cube puzzle. Additional geometric puzzle modes are planned for future development.
 
 ---
 
@@ -188,8 +174,6 @@ CUBEVERSE/
 
 ### Prerequisites
 
-Install the following before running the project:
-
 | Requirement | Version |
 |---|---|
 | Java Development Kit | JDK 21 |
@@ -201,19 +185,19 @@ WebGL must be enabled for 3D rendering.
 
 ### Run the Application on Windows
 
-**Step 1:** Clone the repository.
+**Step 1: Clone the repository**
 
 ```bash
 git clone https://github.com/SholingaramRithika/CUBE_DD_DAA.git
 ```
 
-**Step 2:** Navigate to the project directory.
+**Step 2: Navigate to the project directory**
 
 ```bash
 cd CUBE_DD_DAA
 ```
 
-**Step 3:** Run the Windows launcher.
+**Step 3: Run the Windows launcher**
 
 ```text
 scripts\run.bat
@@ -221,7 +205,7 @@ scripts\run.bat
 
 The launcher checks the required tools, builds the backend and frontend, installs frontend dependencies if necessary, and starts both servers.
 
-**Step 4:** Open the application.
+**Step 4: Open the application**
 
 The launcher automatically opens the browser after checking that both services are responding.
 
@@ -254,8 +238,6 @@ scripts\test.bat
 
 ## 🧪 Testing and Correctness
 
-Testing is used to validate game mechanics, algorithm behaviour, and frontend functionality.
-
 The project documentation reports the following test coverage:
 
 | Test Suite | Reported Tests |
@@ -271,13 +253,13 @@ Additional correctness checks include:
 - Verification of cube animation geometry.
 - Backend validation of game moves and hints.
 
-These are the reported test counts for the documented build, not a claim that the tests have been rerun in every environment.
+These are the reported test counts for the documented build.
 
 ---
 
 ## 📊 DAA Concepts Implemented
 
-The Review 1 implementation focuses on three search approaches:
+The Review 1 implementation focuses on three search approaches.
 
 **1. Breadth-First Search (BFS)**
 - Explores states level by level.
@@ -299,15 +281,14 @@ The Algorithm Laboratory provides execution traces and state-space tree visualiz
 
 ## 🔮 Future Enhancements
 
-The following features are planned but are not part of the current Review 1 build:
+The following features are planned for subsequent development phases:
 
-- Square, Hexagon and Pentagon puzzle modes.
-- Additional Triangle levels (6–20).
-- Backtracking and Branch and Bound support for polygon states.
+- Additional geometric puzzle modes: Triangle, Square, Hexagon and Pentagon.
 - Multiplayer gameplay.
 - Persistent player profiles and progress.
 - Leaderboards and achievements.
 - Settings and customization.
+- Further algorithm support for additional puzzle geometries.
 
 ---
 
