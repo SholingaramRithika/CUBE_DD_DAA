@@ -1,175 +1,320 @@
-# CUBEVERSE — Review 1 build (multi-geometry, Phase 1 and 2)
+# 🎮 CUBEVERSE
+### Roll • Collect • Conquer
 
-> **Status (honest):** this build contains the original 3D Cube game, the Review 1 algorithms (Backtracking, Branch and
-> Bound, BFS baseline) with the Algorithm Laboratory, the comparison dashboard, the Faculty Demonstration Mode, the
-> landing page, and a **playable Triangle mode (Gem Hunt)** with five Beginner levels.
-> **Not yet built:** Square, Hexagon and Pentagon modes; Triangle levels 6–20; Backtracking and Branch and Bound on
-> polygon states; multiplayer; persistence, leaderboard, achievements; Settings.
-> **Not verified in this build:** a visual check in a browser, a Windows launcher run, and comparison of the Cube rules
-> against Simon Tatham's source (`cube.c` could not be fetched). See `STATUS.md`.
-> Dynamic Programming and Greedy / Divide and Conquer are out of scope for this review and are not included.
+**A 3D Puzzle Game Powered by Design and Analysis of Algorithms**
 
-# (Phase 1 description)
+CUBEVERSE is an interactive 3D puzzle game developed as part of a B.Tech Computer Science and Engineering Design and Analysis of Algorithms (DAA) project.
 
-ROLL • COLLECT • CONQUER
+Inspired by Simon Tatham's Cube puzzle, CUBEVERSE combines puzzle-solving mechanics, algorithmic problem-solving, and interactive visualization.
 
-CUBEVERSE is a playable version of the Cube puzzle from Simon Tatham's Portable Puzzle Collection, built as a
-BTech CSE Design and Analysis of Algorithms (DAA) project. Phase 1 delivers the game itself: correct Cube rules,
-a Java backend that is the single source of truth, a React + React Three Fiber interface, tests and a Windows launcher.
-The DAA solvers (Backtracking, Branch and Bound, BFS baseline) are included in this build; see the Review 1 status above.
+The application uses a **Java backend** for game logic and algorithm execution, with a **React and React Three Fiber frontend** for the gaming experience.
 
-## What works in Phase 1
+---
 
-- Cube mechanics: four-direction rolling, real orientation tracking, colour exchange with the touching tile,
-  and victory when the board has no blue squares left.
-- Single-player: eight validated puzzles (Easy, Medium, Hard, Expert; 4×4 and 5×5), moves, timer, undo, restart,
-  pause, hints (follow the stored reference solution), and a score backed by the Java scoring rules.
-- Animated 3D cube (React Three Fiber). Each roll animates around the correct edge, then shows the logical state.
-- Controls: arrow keys, WASD, and on-screen buttons.
-- Tests: 132 JUnit tests (backend) and 70 Vitest tests (frontend), including an independent rotation-matrix check of the cube orientation.
+## 🚀 Project Overview
 
-Not in Phase 1 (planned): DAA solvers and Algorithm Laboratory, multiplayer, persistence and leaderboard, profile and settings,
-achievements, and the faculty demonstration mode. The UI does not show these features, so there are no dead buttons.
+CUBEVERSE brings together traditional puzzle mechanics and algorithm visualization in a single application.
 
-## Requirements (Windows)
+The Review 1 build includes:
 
-| Tool | Version | Notes |
-|---|---|---|
-| JDK | 21 | Needs `javac` on PATH, not only a JRE. |
-| Node.js | 20.19 or newer (22 LTS recommended) | Includes npm. |
-| Browser | Chrome, Edge or Firefox | WebGL must be enabled. |
+- Original 3D Cube puzzle with single-player gameplay.
+- Breadth-First Search (BFS) as the baseline search algorithm.
+- Backtracking algorithm.
+- Branch and Bound algorithm.
+- Interactive Algorithm Laboratory.
+- State-space tree visualization.
+- Algorithm comparison dashboard.
+- Faculty Demonstration Mode.
 
-## Shapes and levels
+---
 
-After START GAME the **Shapes** screen offers:
+## ✨ Features
 
-- **Cube**: the original 3D roll puzzle (eight validated puzzles, four difficulty bands).
-- **Triangle (Gem Hunt)**: a designed variant on a triangular board. Collect every gem, then finish on the violet
-  triangle entering through the violet side. Triangles may be revisited. Choose a difficulty tier, then a level.
-  Levels 1–5 (Beginner) are available. Levels 6–20 are not built yet and are shown as unavailable.
+### 1. 3D Cube Puzzle
 
-Gem Hunt is not a Simon Tatham puzzle. Its rules, topology, generation method and measured difficulty are described in
-`docs/architecture/polygon-modes.md`. Every move and hint is validated by the Java backend. The frontend only draws the
-board.
+- Four-direction cube movement and rolling mechanics.
+- Real-time cube orientation tracking.
+- Colour exchange between the cube face and the tile it touches.
+- Eight validated puzzles across four difficulty levels.
+- Undo, restart, pause, timer and hint functionality.
+- Dynamic scoring based on moves, time and hints.
+- Animated 3D cube using React Three Fiber.
 
-## Views
+### 2. Algorithm Laboratory
 
-- **Shapes**: choose a shape, a difficulty tier and a level.
-- **Cube**: the 3D Cube game (single player).
-- **Algorithm Lab**: choose a puzzle and an algorithm, run it on the backend, then step through its trace, inspect the
-  state-space tree (zoom, pan, collapse, depth filter), and replay the returned solution.
-- **Faculty Demo**: a guided walkthrough that runs entirely offline.
+An interactive environment for exploring and understanding search algorithms.
 
-Algorithm documentation: `docs/review-documentation/review1.md`. Polygon architecture: `docs/architecture/polygon-modes.md`.
+**Implemented algorithms:**
 
-No Maven, Gradle, Docker, database or internet access is needed to run the game after the first `npm install`.
-
-## Run it
-
-1. Extract the ZIP to any folder (for example `Downloads\CUBEVERSE`). Spaces in the path are fine.
-2. Double-click `scripts\run.bat`.
-3. The launcher checks Java and Node, builds the project, installs frontend packages if needed, and starts the backend
-   and frontend in separate command windows. It waits until both `http://127.0.0.1:8080/api/health` and
-   `http://127.0.0.1:5173/` respond before opening the game in your browser.
-4. Keep the **CUBEVERSE Backend** and **CUBEVERSE Frontend** windows open while you play. Close them to stop the servers.
-5. If startup fails, the launcher window stays open with the error. Run `scripts\run_debug.bat` and share its full output for diagnosis.
-
-Other scripts (double-click or run from a terminal):
-
-- `scripts\build.bat` compiles the backend and builds the frontend. `build.bat --backend-only` skips the frontend.
-- `scripts\test.bat` runs the JUnit suite and the Vitest suite.
-
-## How to play
-
-The cube sits on the grid. Each roll moves it one square. The face that touches the new square swaps colour with
-that square: a white face that lands on a blue square picks the blue up, and a blue face that lands on a white square
-puts it down. Collect all six blue squares onto the cube to complete the puzzle. Fewer moves and less time earn more points.
-
-| Key | Action |
+| Algorithm | Purpose |
 |---|---|
-| Arrows / W A S D | Roll |
-| U or Ctrl+Z | Undo |
-| R | Restart |
-| H | Hint (follows the reference solution; available only while the cube is on that path) |
-| P | Pause / resume |
+| BFS | Baseline search for finding a solution |
+| Backtracking | Explores possible states and backtracks when necessary |
+| Branch and Bound | Uses bounds to eliminate unpromising search paths |
 
-## Scoring (configurable in `ScoringRules`)
+**Features:**
+- Select a puzzle and algorithm.
+- Execute algorithms through the Java backend.
+- Step through algorithm execution traces.
+- Visualize the state-space tree.
+- Zoom, pan, collapse nodes and filter tree depth.
+- Replay the solution returned by the backend.
 
-| Rule | Points |
-|---|---:|
-| Complete a puzzle | +100 |
-| Complete with no hints | +50 |
-| Within par moves | +30 |
-| Advanced puzzle (Hard, Expert) | +50 |
-| Within target time | +40 |
-| Each hint | −15 |
+### 3. Algorithm Comparison Dashboard
 
-The score is calculated by the backend. The live score shows what the run would earn if completed now.
-Completion is awarded once per run.
+An environment to examine and compare algorithm execution results, including their search behaviour and performance.
 
-## Architecture
+### 4. Faculty Demonstration Mode
 
+A guided demonstration environment designed to present the project's gameplay and algorithmic concepts. It works offline.
+
+---
+
+## 🧩 Game Availability
+
+| Game Mode | Availability |
+|---|---|
+| Cube | Available |
+| Triangle | Not implemented |
+| Square | Not implemented |
+| Hexagon | Not implemented |
+| Pentagon | Not implemented |
+
+The current Review 1 build focuses on the original Cube puzzle. Additional geometric puzzle modes are planned for future development.
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Backend | Java 21 |
+| Frontend | React 19, TypeScript |
+| Build Tool | Vite |
+| 3D Rendering | Three.js, React Three Fiber |
+| Algorithm Implementation | BFS, Backtracking, Branch and Bound |
+| Backend Communication | REST API |
+| Testing | JUnit 5, Vitest |
+| Version Control | Git and GitHub |
+
+---
+
+## 🏗️ System Architecture
+
+CUBEVERSE follows a backend-driven architecture.
+
+The Java backend acts as the single source of truth for game rules, state transitions, and algorithm execution. The React frontend handles user interaction, visualization, and animation.
+
+```text
+                 CUBEVERSE
+                     |
+          +----------+----------+
+          |                     |
+       FRONTEND              BACKEND
+          |                     |
+    React + TypeScript       Java 21
+          |                     |
+    React Three Fiber      Game Engine
+          |                     |
+    User Interaction       Puzzle Logic
+          |                     |
+    3D Visualization       Algorithm Solvers
+                                |
+                       +--------+--------+
+                       |        |        |
+                      BFS   Backtracking  Branch
+                                        and Bound
+                       |
+                 Execution Trace
+                       |
+               Algorithm Laboratory
 ```
+
+### Project Structure
+
+```text
 CUBEVERSE/
-├── backend/                 Java 21, no external libraries
-│   ├── src/main/java/com/cubeverse/
-│   │   ├── model/           Direction, Slot, CubeOrientation (roll tables)
-│   │   ├── engine/          GameState (immutable), GameEngine (pure rules)
-│   │   ├── puzzles/         PuzzleDefinition, PuzzleLibrary, PuzzleGenerator, Difficulty
-│   │   ├── scoring/         ScoringRules, ScoreCalculator, ScoreBreakdown
-│   │   ├── session/         GameSession (undo, timer, hints), SessionManager
-│   │   └── api/             CubeverseServer (HTTP), Json, GameJson
-│   ├── src/test/java/       JUnit 5 tests
-│   └── lib/                 JUnit console launcher (EPL-2.0)
-├── frontend/                React 19, TypeScript, Vite, React Three Fiber
+│
+├── backend/
+│   ├── src/
+│   │   ├── main/java/com/cubeverse/
+│   │   │   ├── model/
+│   │   │   ├── engine/
+│   │   │   ├── puzzles/
+│   │   │   ├── scoring/
+│   │   │   ├── session/
+│   │   │   ├── solver/
+│   │   │   └── api/
+│   │   └── test/
+│   └── lib/
+│
+├── frontend/
 │   └── src/
-│       ├── api/             REST client and response types
-│       ├── game/            Roll geometry, keyboard mapping
-│       ├── components/      Scene3D, Controls, Hud, Overlays, LevelSelect
-│       └── __tests__/       Vitest suites
-├── scripts/                 run.bat, build.bat, test.bat
-├── docs/                    Architecture and test plan
-├── NOTICE.md                Attribution and licences
+│       ├── api/
+│       ├── game/
+│       ├── components/
+│       └── __tests__/
+│
+├── scripts/
+│   ├── run.bat
+│   ├── build.bat
+│   └── test.bat
+│
+├── docs/
+│   ├── architecture/
+│   └── review-documentation/
+│
+├── NOTICE.md
 └── README.md
 ```
 
-Rules live only in the backend. The frontend sends a direction and draws the state it receives. The 3D scene reads the
-backend's `slotBlue` array, so no orientation maths is duplicated in JavaScript.
+---
 
-## Correctness approach
+## ⚙️ Installation and Execution
 
-- **Cube orientation.** The roll tables are checked by `CubeOrientationTest`. That test tracks the cube as 3x3 rotation
-  matrices, a model independent of the tables, and compares every face after 50 random 200-move walks.
-- **Puzzles are solvable by construction.** `PuzzleGenerator` walks backwards from the solved state using exact inverse moves.
-  `PuzzleDefinition` replays every stored solution at construction time, so an unsolvable preset cannot be loaded.
-- **Animation matches logic.** `rollMath.test.ts` checks that the rotated cube centre lands on the target cell for every direction.
+### Prerequisites
 
-## API (Phase 1)
+| Requirement | Version |
+|---|---|
+| Java Development Kit | JDK 21 |
+| Node.js | 20.19 or newer |
+| npm | Included with Node.js |
+| Browser | Chrome, Edge or Firefox |
 
-| Method | Path | Body / query | Returns |
-|---|---|---|---|
-| GET | `/api/health` | | status |
-| GET | `/api/puzzles` | | puzzle list |
-| POST | `/api/game/new` | `{puzzleId}` | session |
-| GET | `/api/game/state` | `?sessionId=` | session |
-| POST | `/api/game/move` | `{sessionId, direction}` | `{moved, reason, state}` |
-| POST | `/api/game/undo` | `{sessionId}` | session |
-| POST | `/api/game/restart` | `{sessionId}` | session |
-| POST | `/api/game/hint` | `{sessionId}` | `{direction, hintsUsed, state}` |
-| POST | `/api/game/pause` | `{sessionId, paused}` | session |
+WebGL must be enabled for 3D rendering.
 
-Errors return `{error, message}`. Codes: `BAD_REQUEST` (400); `SESSION_NOT_FOUND` / `PUZZLE_NOT_FOUND` (404);
-`PAUSED`, `COMPLETED`, `NOTHING_TO_UNDO`, `NO_HINT` (409). The backend listens on 127.0.0.1 only.
+### Run the Application on Windows
 
-## Troubleshooting
+**Step 1: Clone the repository**
 
-- **"javac not found"**: you have a JRE, or Java is not on PATH. Install a JDK 21.
-- **"Node.js 20.19 or newer is required"**: upgrade Node.js.
-- **Port 8080 or 5173 already in use**: close the other program, or run the backend with a different port argument
-  (`java -cp build\classes com.cubeverse.Main 8090`) and update `frontend/vite.config.ts`.
-- **"Cannot reach the CUBEVERSE backend"** in the page: the backend window has closed or crashed. Read its output.
-- **Blank 3D area**: update your graphics driver, or enable hardware acceleration in your browser.
+```bash
+git clone https://github.com/SholingaramRithika/CUBE_DD_DAA.git
+```
 
-## Licence and attribution
+**Step 2: Navigate to the project directory**
 
-The game's rules follow Simon Tatham's Cube puzzle (manual, MIT licence). See `NOTICE.md`.
+```bash
+cd CUBE_DD_DAA
+```
+
+**Step 3: Run the Windows launcher**
+
+```text
+scripts\run.bat
+```
+
+The launcher checks the required tools, builds the backend and frontend, installs frontend dependencies if necessary, and starts both servers.
+
+**Step 4: Open the application**
+
+The launcher automatically opens the browser after checking that both services are responding.
+
+- Frontend: `http://127.0.0.1:5173/`
+- Backend health check: `http://127.0.0.1:8080/api/health`
+
+Keep both backend and frontend terminal windows open while playing.
+
+### Additional Commands
+
+Build the project:
+
+```text
+scripts\build.bat
+```
+
+Build only the backend:
+
+```text
+scripts\build.bat --backend-only
+```
+
+Run the test suites:
+
+```text
+scripts\test.bat
+```
+
+---
+
+## 🧪 Testing and Correctness
+
+The project documentation reports the following test coverage:
+
+| Test Suite | Reported Tests |
+|---|---:|
+| Backend – JUnit | 132 |
+| Frontend – Vitest | 70 |
+| **Total** | **202** |
+
+Additional correctness checks include:
+
+- Independent rotation-matrix verification of cube orientation.
+- Validation of puzzle solutions through inverse moves.
+- Verification of cube animation geometry.
+- Backend validation of game moves and hints.
+
+These are the reported test counts for the documented build.
+
+---
+
+## 📊 DAA Concepts Implemented
+
+The Review 1 implementation focuses on three search approaches.
+
+**1. Breadth-First Search (BFS)**
+- Explores states level by level.
+- Serves as the baseline search approach.
+
+**2. Backtracking**
+- Explores candidate states recursively.
+- Backtracks when a path cannot lead to a valid solution.
+
+**3. Branch and Bound**
+- Explores promising states using bounds.
+- Prunes branches that cannot improve the current solution.
+
+The Algorithm Laboratory provides execution traces and state-space tree visualization to support the study of these approaches.
+
+**Note:** Dynamic Programming, Greedy Algorithms and Divide and Conquer are outside the scope of Review 1.
+
+---
+
+## 🔮 Future Enhancements
+
+The following features are planned for subsequent development phases:
+
+- Additional geometric puzzle modes: Triangle, Square, Hexagon and Pentagon.
+- Multiplayer gameplay.
+- Persistent player profiles and progress.
+- Leaderboards and achievements.
+- Settings and customization.
+- Further algorithm support for additional puzzle geometries.
+
+---
+
+## 📚 Documentation
+
+Additional technical documentation is available in the repository:
+
+- `docs/review-documentation/review1.md` – Review 1 algorithm documentation.
+- `docs/architecture/polygon-modes.md` – Polygon-mode architecture and design.
+- `STATUS.md` – Current implementation status and known limitations.
+- `NOTICE.md` – Attribution and licence information.
+
+---
+
+## 📜 Licence and Attribution
+
+CUBEVERSE is an academic project inspired by Simon Tatham's Portable Puzzle Collection, specifically its Cube puzzle.
+
+Refer to `NOTICE.md` for attribution and licence information.
+
+---
+
+<p align="center">
+
+**CUBEVERSE — Roll. Collect. Conquer.**
+
+*An exploration of puzzle solving through algorithms and interactive 3D visualization.*
+
+</p>
