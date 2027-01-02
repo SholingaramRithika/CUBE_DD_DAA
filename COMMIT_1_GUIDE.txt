@@ -1,0 +1,7 @@
+CUBEVERSE REVIEW 1 - ZIP PART 1/4
+
+Feature group: Core game foundation and engine
+Suggested Git commit message:
+Build core CUBEVERSE game engine and puzzle foundation
+
+This archive contains only the files assigned to this logical commit group. Extract/copy these files into the existing CUBEVERSE repository in commit order (1 to 4), replacing matching files when prompted. Do not delete the existing Git repository or its history. Some later groups depend on files introduced in earlier groups.
